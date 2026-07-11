@@ -1,0 +1,287 @@
+{
+  "model_version": "random_forest_mediapipe_hands_v1",
+  "feature_length": 3780,
+  "sample_frames": 30,
+  "classes": [
+    {
+      "class_name": "3amel eh",
+      "arabic_text": "عامل اي",
+      "gloss": "HOW_ARE_YOU"
+    },
+    {
+      "class_name": "3ieb",
+      "arabic_text": "عيب",
+      "gloss": "SHAME"
+    },
+    {
+      "class_name": "3rabia",
+      "arabic_text": "عربية",
+      "gloss": "CAR"
+    },
+    {
+      "class_name": "3waz",
+      "arabic_text": "عاوز",
+      "gloss": "WANT"
+    },
+    {
+      "class_name": "akhoia",
+      "arabic_text": "أخويا",
+      "gloss": "MY_BROTHER"
+    },
+    {
+      "class_name": "alam",
+      "arabic_text": "ألم",
+      "gloss": "PAIN"
+    },
+    {
+      "class_name": "bhab",
+      "arabic_text": "بحب",
+      "gloss": "LOVE"
+    },
+    {
+      "class_name": "bkrh",
+      "arabic_text": "بكره",
+      "gloss": "BOKRA"
+    },
+    {
+      "class_name": "bsor3a",
+      "arabic_text": "بسرعة",
+      "gloss": "QUICKLY"
+    },
+    {
+      "class_name": "delwaty",
+      "arabic_text": "دلوقتي",
+      "gloss": "NOW"
+    },
+    {
+      "class_name": "docktor",
+      "arabic_text": "دكتور",
+      "gloss": "DOCTOR"
+    },
+    {
+      "class_name": "efrdha",
+      "arabic_text": "افرضها",
+      "gloss": "SUPPOSE"
+    },
+    {
+      "class_name": "ehtrem nfsk",
+      "arabic_text": "احترم نفسك",
+      "gloss": "RESPECT_YOURSELF"
+    },
+    {
+      "class_name": "elnhrda",
+      "arabic_text": "النهارده",
+      "gloss": "TODAY"
+    },
+    {
+      "class_name": "ermy wra dhrk",
+      "arabic_text": "ارمي ورا ضهرك",
+      "gloss": "IGNORE_IT"
+    },
+    {
+      "class_name": "fatan",
+      "arabic_text": "فتّان",
+      "gloss": "INFORMER"
+    },
+    {
+      "class_name": "fe sark",
+      "arabic_text": "في سرك متقولش لحد",
+      "gloss": "KEEP_SECRET"
+    },
+    {
+      "class_name": "flos",
+      "arabic_text": "فلوس",
+      "gloss": "MONEY"
+    },
+    {
+      "class_name": "fokk many",
+      "arabic_text": "فكك مني",
+      "gloss": "LEAVE_ME_ALONE"
+    },
+    {
+      "class_name": "gomma",
+      "arabic_text": "أستيكة",
+      "gloss": "ERASER"
+    },
+    {
+      "class_name": "harmy",
+      "arabic_text": "حرامي",
+      "gloss": "THIEF"
+    },
+    {
+      "class_name": "hba hba",
+      "arabic_text": "حبة حبة",
+      "gloss": "SLOWLY"
+    },
+    {
+      "class_name": "helw awy",
+      "arabic_text": "حلو أوي",
+      "gloss": "VERY_NICE"
+    },
+    {
+      "class_name": "hta hta",
+      "arabic_text": "حتة حتة",
+      "gloss": "PIECE_BY_PIECE"
+    },
+    {
+      "class_name": "kdab",
+      "arabic_text": "كذاب",
+      "gloss": "LIAR"
+    },
+    {
+      "class_name": "khaif",
+      "arabic_text": "خايف",
+      "gloss": "AFRAID"
+    },
+    {
+      "class_name": "khaly balk",
+      "arabic_text": "خلي بالك",
+      "gloss": "BE_CAREFUL"
+    },
+    {
+      "class_name": "khatbty",
+      "arabic_text": "خطيبتي",
+      "gloss": "MY_FIANCEE"
+    },
+    {
+      "class_name": "kolya",
+      "arabic_text": "كلية",
+      "gloss": "COLLEGE"
+    },
+    {
+      "class_name": "ktab",
+      "arabic_text": "كتاب",
+      "gloss": "BOOK"
+    },
+    {
+      "class_name": "mafish",
+      "arabic_text": "مفيش",
+      "gloss": "NONE"
+    },
+    {
+      "class_name": "makar",
+      "arabic_text": "مكار / مخادع",
+      "gloss": "DECEITFUL"
+    },
+    {
+      "class_name": "manzel",
+      "arabic_text": "منزل",
+      "gloss": "HOME"
+    },
+    {
+      "class_name": "mash mashy",
+      "arabic_text": "مش ماشي",
+      "gloss": "NOT_WORKING"
+    },
+    {
+      "class_name": "mashy",
+      "arabic_text": "ماشي",
+      "gloss": "OK"
+    },
+    {
+      "class_name": "meraty",
+      "arabic_text": "مراتي",
+      "gloss": "MY_WIFE"
+    },
+    {
+      "class_name": "mohands",
+      "arabic_text": "مهندس",
+      "gloss": "ENGINEER"
+    },
+    {
+      "class_name": "moshwash",
+      "arabic_text": "مشوش",
+      "gloss": "CONFUSED"
+    },
+    {
+      "class_name": "msh 3waz",
+      "arabic_text": "مش عاوز",
+      "gloss": "DO_NOT_WANT"
+    },
+    {
+      "class_name": "oda",
+      "arabic_text": "أوضة",
+      "gloss": "ROOM"
+    },
+    {
+      "class_name": "sabhl elkheer",
+      "arabic_text": "صباح الخير",
+      "gloss": "GOOD_MORNING"
+    },
+    {
+      "class_name": "sabhlala",
+      "arabic_text": "كوسة",
+      "gloss": "ZUCCHINI"
+    },
+    {
+      "class_name": "sadak",
+      "arabic_text": "صدق",
+      "gloss": "BELIEVE"
+    },
+    {
+      "class_name": "sahby",
+      "arabic_text": "صاحبي",
+      "gloss": "MY_FRIEND"
+    },
+    {
+      "class_name": "sbak",
+      "arabic_text": "سباك",
+      "gloss": "PLUMBER"
+    },
+    {
+      "class_name": "shar3",
+      "arabic_text": "شارع",
+      "gloss": "STREET"
+    },
+    {
+      "class_name": "shbak",
+      "arabic_text": "شباك",
+      "gloss": "WINDOW"
+    },
+    {
+      "class_name": "t3ban",
+      "arabic_text": "تعبان",
+      "gloss": "TIRED"
+    },
+    {
+      "class_name": "tmam",
+      "arabic_text": "تمام",
+      "gloss": "OK"
+    },
+    {
+      "class_name": "whashny",
+      "arabic_text": "وحشني",
+      "gloss": "MISS_YOU"
+    },
+    {
+      "class_name": "whda whda",
+      "arabic_text": "واحدة واحدة",
+      "gloss": "SLOWLY"
+    },
+    {
+      "class_name": "y7takr",
+      "arabic_text": "يحتقر",
+      "gloss": "DESPISE"
+    },
+    {
+      "class_name": "yabky",
+      "arabic_text": "يبكي",
+      "gloss": "CRY"
+    },
+    {
+      "class_name": "yadhk",
+      "arabic_text": "يضحك",
+      "gloss": "LAUGH"
+    },
+    {
+      "class_name": "yallhwy",
+      "arabic_text": "يلهوي",
+      "gloss": "OH_MY_GOD"
+    },
+    {
+      "class_name": "yshtm",
+      "arabic_text": "يشتم",
+      "gloss": "INSULT"
+    }
+  ]
+}

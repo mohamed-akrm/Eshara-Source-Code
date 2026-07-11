@@ -1,0 +1,9 @@
+@
+
+
+_GP_HostAddress = http://localhost:5211
+
+GET {{Eshara_GP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

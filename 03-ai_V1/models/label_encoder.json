@@ -1,0 +1,288 @@
+{
+  "model_version": "keypoint_gru_v1",
+  "max_frames": 40,
+  "feature_dim": 258,
+  "labels": [
+    {
+      "class_id": 0,
+      "label": "0001"
+    },
+    {
+      "class_id": 1,
+      "label": "0002"
+    },
+    {
+      "class_id": 2,
+      "label": "0003"
+    },
+    {
+      "class_id": 3,
+      "label": "0004"
+    },
+    {
+      "class_id": 4,
+      "label": "0005"
+    },
+    {
+      "class_id": 5,
+      "label": "0006"
+    },
+    {
+      "class_id": 6,
+      "label": "0007"
+    },
+    {
+      "class_id": 7,
+      "label": "0008"
+    },
+    {
+      "class_id": 8,
+      "label": "0009"
+    },
+    {
+      "class_id": 9,
+      "label": "0010"
+    },
+    {
+      "class_id": 10,
+      "label": "0011"
+    },
+    {
+      "class_id": 11,
+      "label": "0012"
+    },
+    {
+      "class_id": 12,
+      "label": "0013"
+    },
+    {
+      "class_id": 13,
+      "label": "0014"
+    },
+    {
+      "class_id": 14,
+      "label": "0015"
+    },
+    {
+      "class_id": 15,
+      "label": "0016"
+    },
+    {
+      "class_id": 16,
+      "label": "0017"
+    },
+    {
+      "class_id": 17,
+      "label": "0018"
+    },
+    {
+      "class_id": 18,
+      "label": "0019"
+    },
+    {
+      "class_id": 19,
+      "label": "0020"
+    },
+    {
+      "class_id": 20,
+      "label": "0021"
+    },
+    {
+      "class_id": 21,
+      "label": "0022"
+    },
+    {
+      "class_id": 22,
+      "label": "0023"
+    },
+    {
+      "class_id": 23,
+      "label": "0024"
+    },
+    {
+      "class_id": 24,
+      "label": "0025"
+    },
+    {
+      "class_id": 25,
+      "label": "0026"
+    },
+    {
+      "class_id": 26,
+      "label": "0027"
+    },
+    {
+      "class_id": 27,
+      "label": "0028"
+    },
+    {
+      "class_id": 28,
+      "label": "0029"
+    },
+    {
+      "class_id": 29,
+      "label": "0030"
+    },
+    {
+      "class_id": 30,
+      "label": "0031"
+    },
+    {
+      "class_id": 31,
+      "label": "0032"
+    },
+    {
+      "class_id": 32,
+      "label": "0033"
+    },
+    {
+      "class_id": 33,
+      "label": "0034"
+    },
+    {
+      "class_id": 34,
+      "label": "0035"
+    },
+    {
+      "class_id": 35,
+      "label": "0036"
+    },
+    {
+      "class_id": 36,
+      "label": "0037"
+    },
+    {
+      "class_id": 37,
+      "label": "0038"
+    },
+    {
+      "class_id": 38,
+      "label": "0039"
+    },
+    {
+      "class_id": 39,
+      "label": "0040"
+    },
+    {
+      "class_id": 40,
+      "label": "0041"
+    },
+    {
+      "class_id": 41,
+      "label": "0042"
+    },
+    {
+      "class_id": 42,
+      "label": "0043"
+    },
+    {
+      "class_id": 43,
+      "label": "0044"
+    },
+    {
+      "class_id": 44,
+      "label": "0045"
+    },
+    {
+      "class_id": 45,
+      "label": "0046"
+    },
+    {
+      "class_id": 46,
+      "label": "0047"
+    },
+    {
+      "class_id": 47,
+      "label": "0048"
+    },
+    {
+      "class_id": 48,
+      "label": "0049"
+    },
+    {
+      "class_id": 49,
+      "label": "0050"
+    },
+    {
+      "class_id": 50,
+      "label": "0051"
+    },
+    {
+      "class_id": 51,
+      "label": "0052"
+    },
+    {
+      "class_id": 52,
+      "label": "0053"
+    },
+    {
+      "class_id": 53,
+      "label": "0054"
+    },
+    {
+      "class_id": 54,
+      "label": "0055"
+    },
+    {
+      "class_id": 55,
+      "label": "0056"
+    },
+    {
+      "class_id": 56,
+      "label": "0057"
+    },
+    {
+      "class_id": 57,
+      "label": "0058"
+    },
+    {
+      "class_id": 58,
+      "label": "0059"
+    },
+    {
+      "class_id": 59,
+      "label": "0060"
+    },
+    {
+      "class_id": 60,
+      "label": "0061"
+    },
+    {
+      "class_id": 61,
+      "label": "0062"
+    },
+    {
+      "class_id": 62,
+      "label": "0063"
+    },
+    {
+      "class_id": 63,
+      "label": "0064"
+    },
+    {
+      "class_id": 64,
+      "label": "0065"
+    },
+    {
+      "class_id": 65,
+      "label": "0066"
+    },
+    {
+      "class_id": 66,
+      "label": "0067"
+    },
+    {
+      "class_id": 67,
+      "label": "0068"
+    },
+    {
+      "class_id": 68,
+      "label": "0069"
+    },
+    {
+      "class_id": 69,
+      "label": "0070"
+    }
+  ],
+  "num_classes": 70
+}

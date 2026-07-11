@@ -1,0 +1,11 @@
+{
+  "model_version": "keypoint_gru_v1",
+  "eval_split": "val",
+  "epochs": 20,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "accuracy": 0.8574766355140186,
+  "macro_f1": 0.852473628145897,
+  "top1_accuracy": 0.8574766355140186,
+  "top5_accuracy": 0.9906542056074766
+}

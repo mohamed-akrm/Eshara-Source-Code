@@ -1,0 +1,91 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local env / secrets
+.env
+.env.*
+*.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+data
+
+# Local tools
+ngrok.exe
+
+# Outputs / debug uploads
+outputs/*
+!outputs/.gitkeep
+
+# Raw / generated datasets
+data/raw/
+data/processed/*
+!data/processed/.gitkeep
+data/processed_words/*
+!data/processed_words/.gitkeep
+data/sign_dataset/
+data/sign_features/*
+!data/sign_features/.gitkeep
+
+# Clip/media generated folders
+data/clips/*
+!data/clips/.gitkeep
+data/avatar_clips/*
+!data/avatar_clips/.gitkeep
+data/clean_clips/*
+!data/clean_clips/.gitkeep
+data/avatar_motions/*
+!data/avatar_motions/.gitkeep
+data/avatar_clip_index.csv
+
+# Large media files anywhere
+*.mp4
+*.webm
+*.avi
+*.mov
+*.mkv
+
+# Model checkpoints - keep models folder but ignore heavy files
+models/*
+!models/.gitkeep
+!models/sign_label_map.json
+!models/label_encoder.json
+!models/training_metrics.json
+!models/evaluation_metrics.json
+!models/confusion_matrix.csv
+models/*.pt
+models/*.pth
+
+models_words/*
+!models_words/.gitkeep
+!models_words/label_encoder.json
+!models_words/training_metrics.json
+!models_words/evaluation_metrics.json
+!models_words/confusion_matrix.csv
+models_words/*.pt
+models_words/*.pth
+
+# Keep important small data/config files
+!data/dictionary.json
+!data/avatar_dictionary.json
+!data/clean_dictionary.json
+!data/avatar_motion_dictionary.json
+!data/sign_class_map.csv
+!data/sign_label_map.csv
+!data/sign_label_map_words.csv
+!data/karsl_labels.csv

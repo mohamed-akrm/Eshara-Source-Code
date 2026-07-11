@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eshara Camera Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: #f5f7fb;
+        color: #172033;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f5f7fb;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.05;
+      }
+
+      .status-pill {
+        min-width: 160px;
+        border: 1px solid #cad3e2;
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: #ffffff;
+        color: #3b4860;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      .panel {
+        border: 1px solid #d9e1ee;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 10px 28px rgb(17 31 58 / 8%);
+        overflow: hidden;
+      }
+
+      .instructions {
+        padding: 16px 18px;
+        border-bottom: 1px solid #e4e9f1;
+      }
+
+      .instructions h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .instructions ul {
+        display: grid;
+        gap: 7px;
+        margin: 0;
+        padding-left: 20px;
+        color: #354258;
+      }
+
+      .video-wrap {
+        position: relative;
+        background: #141922;
+        aspect-ratio: 16 / 9;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px;
+        border-top: 1px solid #e4e9f1;
+      }
+
+      button {
+        border: 0;
+        border-radius: 6px;
+        padding: 11px 16px;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        transition:
+          transform 120ms ease,
+          opacity 120ms ease,
+          background 120ms ease;
+      }
+
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .primary {
+        background: #1769e0;
+        color: #ffffff;
+      }
+
+      .danger {
+        background: #d93f3f;
+        color: #ffffff;
+      }
+
+      .secondary {
+        background: #e9eef6;
+        color: #273449;
+      }
+
+      .results {
+        padding: 18px;
+      }
+
+      .results h2 {
+        margin: 0 0 14px;
+        font-size: 20px;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 10px 12px;
+        margin: 0;
+      }
+
+      dt {
+        color: #5b6a82;
+        font-size: 14px;
+      }
+
+      dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-weight: 650;
+      }
+
+      .candidate-list {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .candidate {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        border: 1px solid #dce4ef;
+        border-radius: 6px;
+        background: #f8fafd;
+      }
+
+      .candidate strong,
+      .candidate span {
+        overflow-wrap: anywhere;
+      }
+
+      .candidate small {
+        display: block;
+        margin-top: 3px;
+        color: #5b6a82;
+      }
+
+      .empty {
+        color: #697894;
+        font-weight: 500;
+      }
+
+      .message {
+        margin: 14px 0 0;
+        color: #4e5d75;
+        line-height: 1.45;
+      }
+
+      .warning {
+        display: none;
+        margin: 0 0 16px;
+        border: 1px solid #f2b8b8;
+        border-radius: 8px;
+        padding: 14px;
+        background: #fff0f0;
+        color: #9e2424;
+        font-size: 18px;
+        font-weight: 750;
+        line-height: 1.35;
+      }
+
+      .warning.visible {
+        display: block;
+      }
+
+      .quality {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid #e4e9f1;
+      }
+
+      .quality h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      @media (max-width: 840px) {
+        header,
+        .workspace {
+          display: block;
+        }
+
+        .status-pill {
+          margin-top: 14px;
+          text-align: left;
+        }
+
+        .panel + .panel {
+          margin-top: 20px;
+        }
+
+        dl {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Eshara Camera Demo</h1>
+        </div>
+        <div class="status-pill" id="cameraStatus">Starting camera...</div>
+      </header>
+
+      <section class="workspace" aria-label="Camera sign recognition demo">
+        <div class="panel">
+          <div class="instructions">
+            <h2>Recording Checklist</h2>
+            <ul>
+              <li>Keep both hands visible.</li>
+              <li>Put hands in the center of the frame.</li>
+              <li>Avoid strong light behind you.</li>
+              <li>Start with hands visible before making the sign.</li>
+            </ul>
+          </div>
+          <div class="video-wrap">
+            <video id="preview" autoplay muted playsinline></video>
+          </div>
+          <div class="controls">
+            <button id="startButton" class="primary" type="button" disabled>Start Recording</button>
+            <button id="stopButton" class="danger" type="button" disabled>Stop Recording</button>
+            <button id="retryButton" class="secondary" type="button">Restart Camera</button>
+          </div>
+        </div>
+
+        <aside class="panel results" aria-live="polite">
+          <h2>Recognition Result</h2>
+          <div id="qualityWarning" class="warning">
+            Hands were not detected clearly. Move closer and keep your hands visible in the center.
+          </div>
+          <dl>
+            <dt>Arabic Text</dt>
+            <dd id="arabicText" class="empty">Waiting for a recording</dd>
+            <dt>Recognized Gloss</dt>
+            <dd id="recognizedGloss" class="empty">Waiting for a recording</dd>
+            <dt>Confidence</dt>
+            <dd id="confidence" class="empty">Waiting for a recording</dd>
+            <dt>Confidence Level</dt>
+            <dd id="confidenceLevel" class="empty">Waiting for a recording</dd>
+            <dt>Status</dt>
+            <dd id="status" class="empty">Waiting for a recording</dd>
+          </dl>
+          <p class="message" id="message"></p>
+          <ul class="candidate-list" id="topCandidates"></ul>
+          <div class="quality">
+            <h3>Keypoint Quality</h3>
+            <dl>
+              <dt>Frames Read</dt>
+              <dd id="framesRead" class="empty">Waiting for a recording</dd>
+              <dt>Frames Used</dt>
+              <dd id="framesUsed" class="empty">Waiting for a recording</dd>
+              <dt>Frames With Hands</dt>
+              <dd id="framesWithAnyHand" class="empty">Waiting for a recording</dd>
+              <dt>Hand Detection Ratio</dt>
+              <dd id="handDetectionRatio" class="empty">Waiting for a recording</dd>
+              <dt>Nonzero Feature Ratio</dt>
+              <dd id="nonzeroFeatureRatio" class="empty">Waiting for a recording</dd>
+              <dt>Feature Variance</dt>
+              <dd id="featureVariance" class="empty">Waiting for a recording</dd>
+            </dl>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const preview = document.querySelector("#preview");
+      const cameraStatus = document.querySelector("#cameraStatus");
+      const startButton = document.querySelector("#startButton");
+      const stopButton = document.querySelector("#stopButton");
+      const retryButton = document.querySelector("#retryButton");
+      const resultNodes = {
+        arabicText: document.querySelector("#arabicText"),
+        recognizedGloss: document.querySelector("#recognizedGloss"),
+        confidence: document.querySelector("#confidence"),
+        confidenceLevel: document.querySelector("#confidenceLevel"),
+        status: document.querySelector("#status"),
+        message: document.querySelector("#message"),
+        qualityWarning: document.querySelector("#qualityWarning"),
+        topCandidates: document.querySelector("#topCandidates"),
+        framesRead: document.querySelector("#framesRead"),
+        framesUsed: document.querySelector("#framesUsed"),
+        framesWithAnyHand: document.querySelector("#framesWithAnyHand"),
+        handDetectionRatio: document.querySelector("#handDetectionRatio"),
+        nonzeroFeatureRatio: document.querySelector("#nonzeroFeatureRatio"),
+        featureVariance: document.querySelector("#featureVariance"),
+      };
+
+      let mediaStream = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+
+      function setText(node, value) {
+        node.textContent = value || "Not available";
+        node.classList.toggle("empty", !value);
+      }
+
+      function formatConfidence(value) {
+        if (typeof value !== "number") {
+          return "Not available";
+        }
+        return `${(value * 100).toFixed(1)}%`;
+      }
+
+      function formatRatio(value) {
+        if (typeof value !== "number") {
+          return "Not available";
+        }
+        return `${(value * 100).toFixed(1)}%`;
+      }
+
+      function formatNumber(value) {
+        if (typeof value !== "number") {
+          return "Not available";
+        }
+        return Number.isInteger(value) ? String(value) : value.toFixed(6);
+      }
+
+      function getPreferredMimeType() {
+        const candidates = [
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm",
+          "video/mp4",
+        ];
+        return candidates.find((mimeType) => MediaRecorder.isTypeSupported(mimeType)) || "";
+      }
+
+      function setRecordingState(isRecording) {
+        startButton.disabled = isRecording || !mediaStream;
+        stopButton.disabled = !isRecording;
+      }
+
+      async function initializeCamera() {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((track) => track.stop());
+        }
+
+        cameraStatus.textContent = "Requesting camera...";
+        startButton.disabled = true;
+        stopButton.disabled = true;
+
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false,
+          });
+          preview.srcObject = mediaStream;
+          cameraStatus.textContent = "Camera ready";
+          startButton.disabled = false;
+        } catch (error) {
+          cameraStatus.textContent = "Camera unavailable";
+          resultNodes.message.textContent = error.message || "Could not open webcam.";
+        }
+      }
+
+      function renderCandidates(candidates = []) {
+        resultNodes.topCandidates.innerHTML = "";
+        if (!Array.isArray(candidates) || candidates.length === 0) {
+          return;
+        }
+
+        for (const candidate of candidates) {
+          const item = document.createElement("li");
+          item.className = "candidate";
+          const label = document.createElement("strong");
+          label.textContent = candidate.arabic_text || candidate.class_name || "Unknown";
+          const meta = document.createElement("small");
+          meta.textContent = [
+            candidate.gloss || "No gloss",
+            candidate.class_name || "No class",
+          ].join(" | ");
+          const score = document.createElement("span");
+          score.textContent = formatConfidence(candidate.confidence);
+          const textWrap = document.createElement("span");
+          textWrap.append(label, meta);
+          item.append(textWrap, score);
+          resultNodes.topCandidates.appendChild(item);
+        }
+      }
+
+      function renderResult(result) {
+        setText(resultNodes.arabicText, result.arabic_text);
+        setText(resultNodes.recognizedGloss, result.recognized_gloss);
+        setText(resultNodes.confidence, formatConfidence(result.confidence));
+        setText(resultNodes.confidenceLevel, result.confidence_level);
+        setText(resultNodes.status, result.status);
+        resultNodes.qualityWarning.classList.toggle("visible", result.status === "low_quality_video");
+        resultNodes.message.textContent = result.message || "";
+        renderQuality(result.keypoint_quality);
+        renderCandidates(result.top_candidates);
+      }
+
+      function renderQuality(quality) {
+        setText(resultNodes.framesRead, formatNumber(quality?.frames_read));
+        setText(resultNodes.framesUsed, formatNumber(quality?.frames_used));
+        setText(resultNodes.framesWithAnyHand, formatNumber(quality?.frames_with_any_hand));
+        setText(resultNodes.handDetectionRatio, formatRatio(quality?.hand_detection_ratio));
+        setText(resultNodes.nonzeroFeatureRatio, formatRatio(quality?.nonzero_feature_ratio));
+        setText(resultNodes.featureVariance, formatNumber(quality?.feature_variance));
+      }
+
+      async function uploadRecording(blob) {
+        cameraStatus.textContent = "Uploading recording...";
+        const extension = blob.type.includes("mp4") ? "mp4" : "webm";
+        const formData = new FormData();
+        formData.append("file", blob, `eshara_recording.${extension}`);
+
+        const response = await fetch("/sign/recognize", {
+          method: "POST",
+          body: formData,
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.detail || "Recognition request failed.");
+        }
+
+        renderResult(payload);
+        cameraStatus.textContent = "Result received";
+      }
+
+      function startRecording() {
+        recordedChunks = [];
+        const mimeType = getPreferredMimeType();
+        mediaRecorder = new MediaRecorder(mediaStream, mimeType ? { mimeType } : undefined);
+
+        mediaRecorder.addEventListener("dataavailable", (event) => {
+          if (event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        });
+
+        mediaRecorder.addEventListener("stop", async () => {
+          const recordingType = mediaRecorder.mimeType || "video/webm";
+          const blob = new Blob(recordedChunks, { type: recordingType });
+          setRecordingState(false);
+          try {
+            await uploadRecording(blob);
+          } catch (error) {
+            cameraStatus.textContent = "Upload failed";
+            resultNodes.message.textContent = error.message || "Could not upload recording.";
+          }
+        });
+
+        mediaRecorder.start();
+        cameraStatus.textContent = "Recording...";
+        setRecordingState(true);
+      }
+
+      function stopRecording() {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+          cameraStatus.textContent = "Processing recording...";
+        }
+      }
+
+      startButton.addEventListener("click", startRecording);
+      stopButton.addEventListener("click", stopRecording);
+      retryButton.addEventListener("click", initializeCamera);
+
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+        cameraStatus.textContent = "Browser unsupported";
+        resultNodes.message.textContent =
+          "This browser does not support webcam recording with MediaRecorder.";
+      } else {
+        initializeCamera();
+      }
+    </script>
+  </body>
+</html>
